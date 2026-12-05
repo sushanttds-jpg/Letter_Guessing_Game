@@ -1,2 +1,77 @@
-# Letter_Guessing_Game
-Used python to make a simple guessing game in python
+# Letter Guessing Game
+
+A small terminal word game in Python: guess the hidden word one letter at a time before you run out of chances.
+
+## How to play
+
+```bash
+python game.py
+```
+
+- The hidden word is shown as blanks, for example `______`.
+- Type one letter and press Enter. Correct letters appear in the word.
+- A wrong letter costs a chance. You have 3.
+- Uppercase is fine; repeated guesses and anything that isn't a single letter are ignored without costing a chance.
+- Reveal the whole word to win.
+
+## Example rounds
+
+A win (note the uppercase `G` is accepted and `it` is rejected without costing a chance):
+
+```text
+======= Welcome To word guessing game =======
+Word: ______
+Enter what you've guessed :G
+Word: g_____
+Enter what you've guessed :x
+Sorry you've guessed wrong
+chances left : 2
+Word: g_____
+Enter what you've guessed :it
+Please enter a single letter
+Word: g_____
+Enter what you've guessed :t
+Word: g_t___
+Enter what you've guessed :h
+Word: g_th__
+Enter what you've guessed :u
+Word: g_thu_
+Enter what you've guessed :b
+Word: g_thub
+Enter what you've guessed :i
+Word: github
+You won yaay 👏
+```
+
+A loss:
+
+```text
+Word: ______
+Enter what you've guessed :z
+Sorry you've guessed wrong
+chances left : 2
+Word: ______
+Enter what you've guessed :q
+Sorry you've guessed wrong
+chances left : 1
+Word: ______
+Enter what you've guessed :w
+Sorry you've guessed wrong
+chances left : 0
+you lost
+Youre word was : github
+```
+
+## Change the word
+
+The word is set on the first line of `game.py`:
+
+```python
+word = "github"
+```
+
+Replace it with any lowercase word, or change `chances = 3` to make the game easier or harder.
+
+## What I practised
+
+`while` loops, string building, `input()` validation, and keeping game state in simple variables.
