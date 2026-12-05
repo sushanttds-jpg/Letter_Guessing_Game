@@ -16,7 +16,13 @@ while chances > 0:
         print("You won yaay 👏")
         break
 
-    inputt = input("Enter what you've guessed :")
+    inputt = input("Enter what you've guessed :").strip().lower()
+    if len(inputt) != 1 or not inputt.isalpha(): #only accept a single letter
+        print("Please enter a single letter")
+        continue
+    if inputt in guess_word: #don't punish or reward the same guess twice
+        print("You already guessed that letter")
+        continue
     guess_word = guess_word + inputt #adds the guessed words
 
     if inputt not in word:
