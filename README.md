@@ -16,7 +16,7 @@ python game.py
 
 ## Example rounds
 
-A win (note the uppercase `G` is accepted and `it` is rejected without costing a chance):
+A win with the word `github` (note the uppercase `G` is accepted and `it` is rejected without costing a chance):
 
 ```text
 ======= Welcome To word guessing game =======
@@ -62,16 +62,18 @@ you lost
 Youre word was : github
 ```
 
-## Change the word
+## Change the words
 
-The word is set on the first line of `game.py`:
+Words live in `words.txt`, one per line. Add or remove lines to change what the game can pick. Change `CHANCES = 3` at the top of `game.py` to make it easier or harder. After each round the game asks if you want to play again and keeps a win count.
 
-```python
-word = "github"
+## Tests
+
+```bash
+python3 -m unittest discover tests
 ```
 
-Replace it with any lowercase word, or change `chances = 3` to make the game easier or harder.
+The game logic is split into small functions (`mask_word`, `is_valid_guess`, `pick_word`, `play`), and `play` takes its input and output as arguments. That lets the tests run whole rounds with scripted guesses and no keyboard.
 
 ## What I practised
 
-`while` loops, string building, `input()` validation, and keeping game state in simple variables.
+`while` loops, string building, `input()` validation, splitting a script into testable functions, and unit tests with fake input.
