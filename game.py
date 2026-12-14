@@ -8,6 +8,11 @@ def mask_word(secret, guessed):
     return "".join(letter if letter in guessed else "_" for letter in secret)
 
 
+def is_valid_guess(text):
+    """A guess must be exactly one letter."""
+    return len(text) == 1 and text.isalpha()
+
+
 print("\n======= Welcome To word guessing game =======")
 while chances > 0:
     show = mask_word(word, guess_word)
@@ -18,7 +23,7 @@ while chances > 0:
         break
 
     inputt = input("Enter what you've guessed :").strip().lower()
-    if len(inputt) != 1 or not inputt.isalpha():  # only accept a single letter
+    if not is_valid_guess(inputt):
         print("Please enter a single letter")
         continue
     if inputt in guess_word:  # don't punish or reward the same guess twice
