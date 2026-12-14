@@ -53,6 +53,16 @@ def play(word, chances=CHANCES, ask=input, say=print):
     return False
 
 
-if __name__ == "__main__":
+def main():
     print("\n======= Welcome To word guessing game =======")
-    play(pick_word())
+    wins = games = 0
+    while True:
+        games += 1
+        wins += play(pick_word())
+        if input("Play again? (y/n) ").strip().lower() != "y":
+            break
+    print(f"You won {wins} of {games} round(s). Bye!")
+
+
+if __name__ == "__main__":
+    main()
