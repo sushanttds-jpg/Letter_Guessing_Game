@@ -34,5 +34,41 @@ class TestIsValidGuess(unittest.TestCase):
         self.assertFalse(game.is_valid_guess("!"))
 
 
+def run_round(word, guesses, chances=3):
+    """Play a round with scripted guesses; return (won, everything said)."""
+    answers = iter(guesses)
+    said = []
+    won = game.play(word, chances, ask=lambda prompt: next(answers),
+                    say=lambda *args: said.append(" ".join(str(a) for a in args)))
+    return won, said
+
+
+class TestPlay(unittest.TestCase):
+    def test_win(self):
+        won, said = run_round("git", ["g", "i", "t"])
+        self.assertTrue(won)
+        self.assertIn("You won yaay 👏", said)
+
+    def test_win_is_case_insensitive(self):
+        won, _ = run_round("git", ["G", "I", "T"])
+        self.assertTrue(won)
+
+    def test_loss_after_three_wrong_guesses(self):
+        won, said = run_round("git", ["x", "y", "z"])
+        self.assertFalse(won)
+        self.assertIn("you lost", said)
+        self.assertIn("Youre word was : git", said)
+
+    def test_invalid_input_costs_no_chance(self):
+        won, said = run_round("git", ["it", "7", "", "g", "i", "t"], chances=1)
+        self.assertTrue(won)
+        self.assertEqual(said.count("Please enter a single letter"), 3)
+
+    def test_repeated_wrong_letter_costs_one_chance_only(self):
+        won, said = run_round("git", ["x", "x", "x", "g", "i", "t"], chances=2)
+        self.assertTrue(won)
+        self.assertEqual(said.count("You already guessed that letter"), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
