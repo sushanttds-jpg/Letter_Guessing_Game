@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,19 @@ class TestIsValidGuess(unittest.TestCase):
     def test_rejects_digits_and_symbols(self):
         self.assertFalse(game.is_valid_guess("7"))
         self.assertFalse(game.is_valid_guess("!"))
+
+
+class TestPickWord(unittest.TestCase):
+    def test_picks_from_the_file_and_skips_blank_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "w.txt"
+            path.write_text("Alpha\n\n  beta \n")
+            picks = {game.pick_word(path) for _ in range(50)}
+        self.assertEqual(picks, {"alpha", "beta"})
+
+    def test_shipped_word_list_is_usable(self):
+        word = game.pick_word()
+        self.assertTrue(word.isalpha() and word.islower())
 
 
 def run_round(word, guesses, chances=3):
