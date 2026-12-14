@@ -1,6 +1,5 @@
-word = "github"  # you can add any word you like
-guess_word = ""  # every letter guessed so far
-chances = 3  # wrong guesses allowed
+WORD = "github"  # you can add any word you like
+CHANCES = 3  # wrong guesses allowed
 
 
 def mask_word(secret, guessed):
@@ -13,30 +12,38 @@ def is_valid_guess(text):
     return len(text) == 1 and text.isalpha()
 
 
-print("\n======= Welcome To word guessing game =======")
-while chances > 0:
-    show = mask_word(word, guess_word)
-    print("Word:", show)
+def play(word=WORD, chances=CHANCES, ask=input, say=print):
+    """Play one round. Returns True if the player won.
 
-    if show == word:
-        print("You won yaay 👏")
-        break
+    `ask` and `say` default to input() and print(); tests pass fakes instead.
+    """
+    guessed = ""
+    while chances > 0:
+        show = mask_word(word, guessed)
+        say("Word:", show)
+        if show == word:
+            say("You won yaay 👏")
+            return True
 
-    inputt = input("Enter what you've guessed :").strip().lower()
-    if not is_valid_guess(inputt):
-        print("Please enter a single letter")
-        continue
-    if inputt in guess_word:  # don't punish or reward the same guess twice
-        print("You already guessed that letter")
-        continue
-    guess_word = guess_word + inputt
+        guess = ask("Enter what you've guessed :").strip().lower()
+        if not is_valid_guess(guess):
+            say("Please enter a single letter")
+            continue
+        if guess in guessed:  # don't punish or reward the same guess twice
+            say("You already guessed that letter")
+            continue
+        guessed += guess
 
-    if inputt not in word:
-        chances = chances - 1
-        print("Sorry you've guessed wrong")
-        print("chances left :", chances)
+        if guess not in word:
+            chances -= 1
+            say("Sorry you've guessed wrong")
+            say("chances left :", chances)
 
-    if chances == 0:
-        print("you lost")
-        print("Youre word was :", word)
-        break
+    say("you lost")
+    say("Youre word was :", word)
+    return False
+
+
+if __name__ == "__main__":
+    print("\n======= Welcome To word guessing game =======")
+    play()
