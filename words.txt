@@ -1,0 +1,10 @@
+github
+python
+pandas
+matplotlib
+kathmandu
+himalaya
+dataset
+regression
+notebook
+terminal

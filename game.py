@@ -1,5 +1,14 @@
-WORD = "github"  # you can add any word you like
+import random
+from pathlib import Path
+
+WORDS_FILE = Path(__file__).resolve().parent / "words.txt"  # one word per line, add your own
 CHANCES = 3  # wrong guesses allowed
+
+
+def pick_word(path=WORDS_FILE):
+    """Choose a random lowercase word from the words file."""
+    words = [line.strip().lower() for line in path.read_text().splitlines() if line.strip().isalpha()]
+    return random.choice(words)
 
 
 def mask_word(secret, guessed):
@@ -12,7 +21,7 @@ def is_valid_guess(text):
     return len(text) == 1 and text.isalpha()
 
 
-def play(word=WORD, chances=CHANCES, ask=input, say=print):
+def play(word, chances=CHANCES, ask=input, say=print):
     """Play one round. Returns True if the player won.
 
     `ask` and `say` default to input() and print(); tests pass fakes instead.
@@ -46,4 +55,4 @@ def play(word=WORD, chances=CHANCES, ask=input, say=print):
 
 if __name__ == "__main__":
     print("\n======= Welcome To word guessing game =======")
-    play()
+    play(pick_word())
