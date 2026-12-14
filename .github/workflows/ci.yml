@@ -18,3 +18,5 @@ jobs:
         run: |
           pip install ruff==0.17.6
           ruff check .
+      - name: Run tests
+        run: python -m unittest discover tests -v
