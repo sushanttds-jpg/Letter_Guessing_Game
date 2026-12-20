@@ -58,11 +58,14 @@ def play(word, chances=CHANCES, ask=input, say=print):
 def main():
     print("\n======= Welcome To word guessing game =======")
     wins = games = 0
-    while True:
-        games += 1
-        wins += play(pick_word())
-        if input("Play again? (y/n) ").strip().lower() != "y":
-            break
+    try:
+        while True:
+            games += 1
+            wins += play(pick_word())
+            if input("Play again? (y/n) ").strip().lower() != "y":
+                break
+    except (EOFError, KeyboardInterrupt):  # Ctrl-D / Ctrl-C: leave quietly, no traceback
+        print()
     print(f"You won {wins} of {games} round(s). Bye!")
 
 

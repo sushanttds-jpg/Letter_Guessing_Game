@@ -1,7 +1,10 @@
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -90,6 +93,24 @@ class TestPlay(unittest.TestCase):
         won, said = run_round("git", ["x", "x", "x", "g", "i", "t"], chances=2)
         self.assertTrue(won)
         self.assertEqual(said.count("You already guessed that letter"), 2)
+
+
+class TestMainExit(unittest.TestCase):
+    def run_main(self, error):
+        out = io.StringIO()
+        with (
+            mock.patch("game.pick_word", return_value="git"),
+            mock.patch("game.play", side_effect=error),
+            contextlib.redirect_stdout(out),
+        ):
+            game.main()
+        return out.getvalue()
+
+    def test_ctrl_d_exits_cleanly(self):
+        self.assertIn("Bye!", self.run_main(EOFError()))
+
+    def test_ctrl_c_exits_cleanly(self):
+        self.assertIn("Bye!", self.run_main(KeyboardInterrupt()))
 
 
 if __name__ == "__main__":
