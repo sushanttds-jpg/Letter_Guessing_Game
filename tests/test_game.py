@@ -43,6 +43,14 @@ class TestPickWord(unittest.TestCase):
             picks = {game.pick_word(path) for _ in range(50)}
         self.assertEqual(picks, {"alpha", "beta"})
 
+    def test_empty_or_unusable_file_gives_a_clear_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "w.txt"
+            for text in ("", "\n\n", "123\nbad word\n"):
+                path.write_text(text)
+                with self.assertRaises(ValueError):
+                    game.pick_word(path)
+
     def test_shipped_word_list_is_usable(self):
         word = game.pick_word()
         self.assertTrue(word.isalpha() and word.islower())

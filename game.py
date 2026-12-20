@@ -8,6 +8,8 @@ CHANCES = 3  # wrong guesses allowed
 def pick_word(path=WORDS_FILE):
     """Choose a random lowercase word from the words file."""
     words = [line.strip().lower() for line in path.read_text().splitlines() if line.strip().isalpha()]
+    if not words:
+        raise ValueError(f"No usable words in {path}: put one plain-letter word per line")
     return random.choice(words)
 
 
