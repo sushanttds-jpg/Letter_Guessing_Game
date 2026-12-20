@@ -49,7 +49,7 @@ def play(word, chances=CHANCES, ask=input, say=print):
             say("chances left :", chances)
 
     say("you lost")
-    say("Youre word was :", word)
+    say("Your word was :", word)
     return False
 
 

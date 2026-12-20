@@ -71,7 +71,7 @@ class TestPlay(unittest.TestCase):
         won, said = run_round("git", ["x", "y", "z"])
         self.assertFalse(won)
         self.assertIn("you lost", said)
-        self.assertIn("Youre word was : git", said)
+        self.assertIn("Your word was : git", said)
 
     def test_invalid_input_costs_no_chance(self):
         won, said = run_round("git", ["it", "7", "", "g", "i", "t"], chances=1)

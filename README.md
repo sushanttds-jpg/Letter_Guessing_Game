@@ -59,7 +59,7 @@ Enter what you've guessed :w
 Sorry you've guessed wrong
 chances left : 0
 you lost
-Youre word was : github
+Your word was : github
 ```
 
 ## Change the words
