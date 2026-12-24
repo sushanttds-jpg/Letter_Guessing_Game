@@ -60,8 +60,8 @@ def main():
     wins = games = 0
     try:
         while True:
-            games += 1
             wins += play(pick_word())
+            games += 1  # after play(), so a round you quit halfway isn't counted
             if input("Play again? (y/n) ").strip().lower() != "y":
                 break
     except (EOFError, KeyboardInterrupt):  # Ctrl-D / Ctrl-C: leave quietly, no traceback

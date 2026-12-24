@@ -112,6 +112,13 @@ class TestMainExit(unittest.TestCase):
     def test_ctrl_c_exits_cleanly(self):
         self.assertIn("Bye!", self.run_main(KeyboardInterrupt()))
 
+    def test_a_round_you_quit_halfway_is_not_counted(self):
+        self.assertIn("You won 0 of 0 round(s)", self.run_main(EOFError()))
+
+    def test_quitting_after_a_win_keeps_the_win(self):
+        with mock.patch("builtins.input", side_effect=EOFError):
+            self.assertIn("You won 1 of 1 round(s)", self.run_main([True]))
+
 
 if __name__ == "__main__":
     unittest.main()
