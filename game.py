@@ -49,6 +49,7 @@ def play(word, chances=CHANCES, ask=input, say=print):
             chances -= 1
             say("Sorry you've guessed wrong")
             say("chances left :", chances)
+            say("wrong letters :", " ".join(letter for letter in guessed if letter not in word))
 
     say("you lost")
     say("Your word was :", word)

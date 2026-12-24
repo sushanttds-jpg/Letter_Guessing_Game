@@ -10,7 +10,7 @@ python game.py
 
 - The hidden word is shown as blanks, for example `______`.
 - Type one letter and press Enter. Correct letters appear in the word.
-- A wrong letter costs a chance. You have 3.
+- A wrong letter costs a chance. You have 3. The game lists the wrong letters you've tried.
 - Uppercase is fine; repeated guesses and anything that isn't a single letter are ignored without costing a chance.
 - Reveal the whole word to win.
 
@@ -26,6 +26,7 @@ Word: g_____
 Enter what you've guessed :x
 Sorry you've guessed wrong
 chances left : 2
+wrong letters : x
 Word: g_____
 Enter what you've guessed :it
 Please enter a single letter
@@ -50,14 +51,17 @@ Word: ______
 Enter what you've guessed :z
 Sorry you've guessed wrong
 chances left : 2
+wrong letters : z
 Word: ______
 Enter what you've guessed :q
 Sorry you've guessed wrong
 chances left : 1
+wrong letters : z q
 Word: ______
 Enter what you've guessed :w
 Sorry you've guessed wrong
 chances left : 0
+wrong letters : z q w
 you lost
 Your word was : github
 ```

@@ -89,6 +89,11 @@ class TestPlay(unittest.TestCase):
         self.assertTrue(won)
         self.assertEqual(said.count("Please enter a single letter"), 3)
 
+    def test_wrong_letters_are_listed_without_the_right_ones(self):
+        _, said = run_round("git", ["x", "g", "y", "z"])
+        self.assertEqual([s for s in said if s.startswith("wrong letters")],
+                         ["wrong letters : x", "wrong letters : x y", "wrong letters : x y z"])
+
     def test_repeated_wrong_letter_costs_one_chance_only(self):
         won, said = run_round("git", ["x", "x", "x", "g", "i", "t"], chances=2)
         self.assertTrue(won)
